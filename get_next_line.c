@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: insantia <insantia@student.42lisboa.com>   #+#  +:+       +#+        */
+/*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-11-25 23:29:11 by insantia          #+#    #+#             */
-/*   Updated: 2026-11-25 23:29:11 by insantia         ###   ########.pt       */
+/*   Created: 2026/11/25 23:29:11 by insantia          #+#    #+#             */
+/*   Updated: 2026/11/30 22:44:42 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,12 @@
 
 char	*get_next_line(int fd)
 {
-	char	*buffer;
+	static char	buffer[BUFFER_SIZE + 1];
 	char	*str;
 
-	read(fd, buffer, BUFFER_SIZE);
-
-	while (buffer[i] != '\n')
+	while (read(fd, buffer, BUFFER_SIZE) > 0)
 	{
-		str[j] = buffer[i];
-		j++;
-		i++;
+			str = ft_strjoin(str, buffer);
+			
 	}
-	str[j] = '\n';
-	str[j + 1] = '\0';
 }

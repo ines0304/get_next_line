@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: insantia <insantia@student.42lisboa.com>   #+#  +:+       +#+        */
+/*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-11-25 23:32:25 by insantia          #+#    #+#             */
-/*   Updated: 2026-11-25 23:32:25 by insantia         ###   ########.fr       */
+/*   Created: 2026/11/25 23:32:25 by insantia          #+#    #+#             */
+/*   Updated: 2026/11/30 22:22:33 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,5 +18,10 @@
 # endif
 
 # include <fcntl.h>
+# include <stdio.h>
+
+char	*ft_strjoin(char const *s1, char const *s2);
+size_t	ft_strlen(const char *str);
+
 
 # endif

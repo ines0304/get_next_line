@@ -6,7 +6,7 @@
 /*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:29:11 by insantia          #+#    #+#             */
-/*   Updated: 2026/11/30 22:44:42 by insantia         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:56:00 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,5 @@ char	*get_next_line(int fd)
 	while (read(fd, buffer, BUFFER_SIZE) > 0)
 	{
 			str = ft_strjoin(str, buffer);
-			
 	}
 }

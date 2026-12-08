@@ -6,7 +6,7 @@
 /*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:32:20 by insantia          #+#    #+#             */
-/*   Updated: 2026/12/03 12:04:30 by insantia         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:20:34 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,31 +52,38 @@
 // 	return (i);
 // }
 
-char	*save_rest(char	*buffer, int read_count)
+char	*save_rest(char	*buffer)
 {
 	int	i;
 	int	j;
 	
 	i = 0;
 	j = 0;
-	while (i < read_count && buffer[i] != '\n')
-		i++;
+	while (buffer[i] != '\n')
+	{
+		buffer[i] = '\0';
+		i++;	
+	}
 	if (buffer[i] == '\n')
-		i++;
-	while (i < read_count)
+	{
+		buffer[i] = '\0';
+		i++;	
+	}
+	while (buffer[i])
 	{
 		buffer[j] = buffer[i];
 		j++;
 		i++;
 	}
+	buffer[j] = '\0';
 	return (buffer);
 }
 int main(void)
 {
-	char	ptr[] = "Hello\nbye";
+	char	ptr[] = "Hello\nbye\nines";
 	char	*ptr1;
 
-	ptr1 = save_rest(ptr, 3);
+	ptr1 = save_rest(ptr);
 	printf("%s", ptr1);
 	return (0);
 }

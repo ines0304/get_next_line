@@ -6,7 +6,7 @@
 /*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:32:25 by insantia          #+#    #+#             */
-/*   Updated: 2026/12/03 11:49:53 by insantia         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:06:59 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,6 @@
 
 char	*ft_strjoin(char const *s1, char const *s2);
 size_t	ft_strlen(const char *str);
-char	*save_rest(char	*buffer, int read_count);
+char	*save_rest(char	*buffer);
 
 # endif

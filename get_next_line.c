@@ -6,7 +6,7 @@
 /*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:29:11 by insantia          #+#    #+#             */
-/*   Updated: 2026/12/03 12:24:20 by insantia         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:43:08 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,8 @@ char	*get_next_line(int fd)
 {
 	static char	buffer[BUFFER_SIZE + 1];
 	char	*str;
-	int		read_count;
 
-	read_count = read(fd, buffer, BUFFER_SIZE);
-
-	while (read_count > 0)
+	while (read(fd, buffer, BUFFER_SIZE) > 0)
 	{
 			str = ft_strjoin(str, buffer);
 			save_rest(buffer, read_count);

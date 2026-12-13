@@ -25,5 +25,6 @@
 char	*ft_strjoin(char *s1, char *s2);
 size_t	ft_strlen(const char *str);
 void	save_rest(char	*buffer);
+int		confirmation(char *buffer, char *str);
 
-# endif
+#endif

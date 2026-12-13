@@ -43,7 +43,7 @@ size_t	ft_strlen(const char *str)
 
 	i = 0;
 	if (!str)
-		return(0);
+		return (0);
 	while (str[i] != '\n' && str[i] != '\0')
 		i++;
 	if (str[i] == '\n')
@@ -55,16 +55,24 @@ void	save_rest(char	*buffer)
 {
 	int	i;
 	int	j;
-	
+
 	i = 0;
 	j = 0;
 	while (buffer[i] != '\n' && buffer[i] != '\0')
-		buffer[i++] = '\0';	
+		buffer[i++] = '\0';
 	if (buffer[i] == '\n')
-		buffer[i++] = '\0';	
+		buffer[i++] = '\0';
 	while (buffer[i] != '\0')
 		buffer[j++] = buffer[i++];
 	buffer[j] = '\0';
+}
+
+int	confirmation(char *buffer, char *str)
+{
+	save_rest(buffer);
+	if (str[ft_strlen(str) - 1] == '\n')
+		return (1);
+	return (0);
 }
 
 // int main(void)

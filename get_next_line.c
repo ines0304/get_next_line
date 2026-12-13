@@ -17,43 +17,40 @@ char	*get_next_line(int fd)
 	static char	buffer[BUFFER_SIZE + 1];
 	char		*str;
 	int			num_read;
-	int			i;
 
 	str = NULL;
-	i = 0;
 	if (buffer[0] != '\0')
 	{
 		str = ft_strjoin(str, buffer);
-		save_rest(buffer);
-		if (str[ft_strlen(str) - 1] == '\n')
-			return(str);
+		if (confirmation(buffer, str) == 1)
+			return (str);
 	}
-
-	while ((num_read = read(fd, buffer, BUFFER_SIZE)) > 0)
+	num_read = read(fd, buffer, BUFFER_SIZE);
+	while (num_read > 0)
 	{
 		buffer[num_read] = '\0';
 		str = ft_strjoin(str, buffer);
 		if (!str)
 			return (NULL);
-		save_rest(buffer);
-		if (str[ft_strlen(str) - 1] == '\n')
-			return(str);
+		if (confirmation(buffer, str) == 1)
+			return (str);
+		num_read = read(fd, buffer, BUFFER_SIZE);
 	}
 	return (str);
 }
 
-#include <unistd.h>
+// #include <unistd.h>
 
-int	main(void)
-{
-	int		fd;
-	int		i;
+// int	main(void)
+// {
+// 	int		fd;
+// 	int		i;
 
-	i = 0;
-	fd = open("texto.txt", O_RDONLY);
-	while (i < 4)
-	{
-		printf("%s", get_next_line(fd));
-		i++;
-	}
-}
+// 	i = 0;
+// 	fd = open("texto.txt", O_RDONLY);
+// 	while (i < 4)
+// 	{
+// 		printf("%s", get_next_line(fd));
+// 		i++;
+// 	}
+// }

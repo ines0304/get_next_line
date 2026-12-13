@@ -12,78 +12,68 @@
 
 #include "get_next_line.h"
 
-// char	*ft_strjoin(char const *s1, char const *s2)
-// {
-// 	char	*str;
-// 	size_t	i;
-// 	size_t	j;
+char	*ft_strjoin(char *s1, char *s2)
+{
+	char	*str;
+	size_t	i;
+	size_t	j;
 
-// 	if (!s1 || !s2)
-// 		return (NULL);
-// 	str = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
-// 	if (str == NULL)
-// 		return (NULL);
-// 	i = 0;
-// 	while (s1[i] != '\0')
-// 	{
-// 		str[i] = s1[i];
-// 		i++;
-// 	}
-// 	j = 0;
-// 	while (s2[j] != '\n' && s2[j] != '\0')
-// 	{
-// 		str[i++] = s2[j++];
-// 	}
-// 	if (s2[j] == '\n')
-// 		str[i++] = '\n';
-// 	str[i] = '\0';
-// 	return (str);
-// }
+	str = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
+	if (str == NULL)
+		return (NULL);
+	i = 0;
+	while (s1 && s1[i] != '\0')
+	{
+		str[i] = s1[i];
+		i++;
+	}
+	j = 0;
+	while (s2[j] != '\n' && s2[j] != '\0')
+		str[i++] = s2[j++];
+	if (s2[j] == '\n')
+		str[i++] = '\n';
+	str[i] = '\0';
+	free(s1);
+	return (str);
+}
 
-// size_t	ft_strlen(const char *str)
-// {
-// 	size_t	i;
+size_t	ft_strlen(const char *str)
+{
+	size_t	i;
 
-// 	i = 0;
-// 	while (str[i] != '\n' && str[i] != '\0')
-// 		i++;
-// 	if (str[i] == '\n')
-// 		i++;
-// 	return (i);
-// }
+	i = 0;
+	if (!str)
+		return(0);
+	while (str[i] != '\n' && str[i] != '\0')
+		i++;
+	if (str[i] == '\n')
+		i++;
+	return (i);
+}
 
-char	*save_rest(char	*buffer)
+void	save_rest(char	*buffer)
 {
 	int	i;
 	int	j;
 	
 	i = 0;
 	j = 0;
-	while (buffer[i] != '\n')
-	{
-		buffer[i] = '\0';
-		i++;	
-	}
+	while (buffer[i] != '\n' && buffer[i] != '\0')
+		buffer[i++] = '\0';	
 	if (buffer[i] == '\n')
-	{
-		buffer[i] = '\0';
-		i++;	
-	}
-	while (buffer[i])
-	{
-		buffer[j] = buffer[i];
-		j++;
-		i++;
-	}
+		buffer[i++] = '\0';	
+	while (buffer[i] != '\0')
+		buffer[j++] = buffer[i++];
 	buffer[j] = '\0';
-	return (buffer);
 }
-int main(void)
-{
-	char	ptr[] = "Hello\nbye\nines";
-	char	*ptr1;
 
-	ptr1 = save_rest(ptr);
-	printf("%s", ptr1);
-	return (0);
-}
+// int main(void)
+// {
+// 	char	ptr[] = "Hello\nbye\nines";
+// 	char	ptr2[] = "Ja ca tenho coisas";
+// 	char	*ptr1;
+
+// 	ptr1 = ft_strjoin(ptr, ptr2);
+// 	printf("%s", ptr1);
+// 	return (0);
+// }

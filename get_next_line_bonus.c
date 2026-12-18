@@ -6,7 +6,7 @@
 /*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 16:25:12 by insantia          #+#    #+#             */
-/*   Updated: 2026/12/18 20:07:14 by insantia         ###   ########.fr       */
+/*   Updated: 2026/12/18 21:50:15 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,9 +54,9 @@ char	*get_next_line(int fd)
 // 	i = 0;
 // 	while (i < 4)
 // 	{
-// 		printf("%s", get_next_line_bonus(fd));
+// 		printf("%s", get_next_line(fd));
 // 		printf("\n");
-// 		printf("%s", get_next_line_bonus(fd2));
+// 		printf("%s", get_next_line(fd2));
 // 		i++;
 // 	}
 // }

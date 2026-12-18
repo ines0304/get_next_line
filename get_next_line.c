@@ -39,18 +39,18 @@ char	*get_next_line(int fd)
 	return (str);
 }
 
-// #include <unistd.h>
+#include <unistd.h>
 
-// int	main(void)
-// {
-// 	int		fd;
-// 	int		i;
+int	main(void)
+{
+	int		fd;
+	int		i;
 
-// 	i = 0;
-// 	fd = open("texto.txt", O_RDONLY);
-// 	while (i < 4)
-// 	{
-// 		printf("%s", get_next_line(fd));
-// 		i++;
-// 	}
-// }
+	i = 0;
+	fd = open("texto.txt", O_RDONLY);
+	while (i < 4)
+	{
+		printf("%s", get_next_line(fd));
+		i++;
+	}
+}

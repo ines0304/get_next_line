@@ -1,0 +1,4 @@
+ola sou a ines 
+este e o meu texto 2
+adeus
+fim.

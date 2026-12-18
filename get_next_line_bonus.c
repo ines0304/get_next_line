@@ -6,20 +6,20 @@
 /*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 16:25:12 by insantia          #+#    #+#             */
-/*   Updated: 2026/12/18 17:42:58 by insantia         ###   ########.fr       */
+/*   Updated: 2026/12/18 20:07:14 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-char	*get_next_line_bonus(int fd)
+char	*get_next_line(int fd)
 {
 	static char	buffer [OP_MAX][BUFFER_SIZE + 1];
 	char		*str;
 	ssize_t		num_read;
 
 	str = NULL;
-	if (fd < 0 || BUFFER_SIZE <= 0 || fd > FOPEN_MAX)
+	if (fd < 0 || BUFFER_SIZE <= 0 || fd > OP_MAX)
 		return (NULL);
 	while (1)
 	{
@@ -40,23 +40,23 @@ char	*get_next_line_bonus(int fd)
 	}
 }
 
-#include <unistd.h>
+// #include <unistd.h>
 
-int	main(void)
-{
-	int	fd;
-	int	fd2;
-	int	i;
+// int	main(void)
+// {
+// 	int	fd;
+// 	int	fd2;
+// 	int	i;
 
-	fd = open("texto.txt", O_RDONLY);
-	fd2 = open("texto2.txt", O_RDONLY);
+// 	fd = open("texto.txt", O_RDONLY);
+// 	fd2 = open("texto2.txt", O_RDONLY);
 
-	i = 0;
-	while (i < 4)
-	{
-		printf("%s", get_next_line_bonus(fd));
-		printf("\n");
-		printf("%s", get_next_line_bonus(fd2));
-		i++;
-	}
-}
+// 	i = 0;
+// 	while (i < 4)
+// 	{
+// 		printf("%s", get_next_line_bonus(fd));
+// 		printf("\n");
+// 		printf("%s", get_next_line_bonus(fd2));
+// 		i++;
+// 	}
+// }

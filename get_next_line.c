@@ -6,7 +6,7 @@
 /*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:29:11 by insantia          #+#    #+#             */
-/*   Updated: 2026/12/18 16:23:54 by insantia         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:26:20 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ char	*get_next_line(int fd)
 	ssize_t		num_read;
 
 	str = NULL;
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
 	while (1)
 	{
 		if (buffer[0] != '\0')

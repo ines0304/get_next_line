@@ -6,7 +6,7 @@
 /*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:32:20 by insantia          #+#    #+#             */
-/*   Updated: 2026/12/08 22:20:34 by insantia         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:01:45 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,10 @@ char	*ft_strjoin(char *s1, char *s2)
 
 	str = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (str == NULL)
+	{
+		free(s1);
 		return (NULL);
+	}
 	i = 0;
 	while (s1 && s1[i] != '\0')
 	{
@@ -75,13 +78,9 @@ int	confirmation(char *buffer, char *str)
 	return (0);
 }
 
-// int main(void)
-// {
-// 	char	ptr[] = "Hello\nbye\nines";
-// 	char	ptr2[] = "Ja ca tenho coisas";
-// 	char	*ptr1;
-
-// 	ptr1 = ft_strjoin(ptr, ptr2);
-// 	printf("%s", ptr1);
-// 	return (0);
-// }
+char	*validation(char	*str, char	*buffer)
+{
+	free (str);
+	buffer[0] = '\0';
+	return (NULL);
+}

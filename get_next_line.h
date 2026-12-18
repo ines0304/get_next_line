@@ -6,7 +6,7 @@
 /*   By: insantia <insantia@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:32:25 by insantia          #+#    #+#             */
-/*   Updated: 2026/12/08 22:06:59 by insantia         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:49:55 by insantia         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 65
+#  define BUFFER_SIZE 42
 # endif
 
 # include <fcntl.h>
@@ -26,5 +26,7 @@ char	*ft_strjoin(char *s1, char *s2);
 size_t	ft_strlen(const char *str);
 void	save_rest(char	*buffer);
 int		confirmation(char *buffer, char *str);
+char	*get_next_line(int fd);
+char	*validation(char	*str, char	*buffer);
 
 #endif
